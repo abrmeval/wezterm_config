@@ -161,11 +161,55 @@ config.scrollback_lines = 5000
 config.audible_bell = "Disabled"
 
 -- ============================================================
--- PASTE — Ctrl+V and right-click paste from the clipboard.
--- (Ctrl+Shift+V keeps working via WezTerm's defaults.)
+-- Key bindings
 -- ============================================================
 config.keys = {
-  { key = "v", mods = "CTRL", action = wezterm.action.PasteFrom "Clipboard" },
+  -- PASTE — Ctrl+V and right-click paste from the clipboard.
+-- (Ctrl+Shift+V keeps working via WezTerm's defaults.)
+  
+  { key = "v",
+   mods = "CTRL",
+    action = wezterm.action.PasteFrom "Clipboard"
+   },
+    -- Split pane vertically (side-by-side)
+  {
+    key = 'd',
+    mods = 'CTRL|SHIFT',
+    action = wezterm.action.SplitHorizontal { domain = 'CurrentPaneDomain' },
+  },
+  -- Split pane horizontally (top-and-bottom)
+  {
+    key = 'e',
+    mods = 'CTRL|SHIFT',
+    action = wezterm.action.SplitVertical { domain = 'CurrentPaneDomain' },
+  },
+  -- Close the current active pane
+  {
+    key = 'x',
+    mods = 'CTRL|SHIFT',
+    action = wezterm.action.CloseCurrentPane { confirm = true },
+  },
+  -- Move focus between panes using ALT + Arrow Keys
+  {
+    key = 'LeftArrow',
+    mods = 'ALT',
+    action = wezterm.action.ActivatePaneDirection 'Left',
+  },
+  {
+    key = 'RightArrow',
+    mods = 'ALT',
+    action = wezterm.action.ActivatePaneDirection 'Right',
+  },
+  {
+    key = 'UpArrow',
+    mods = 'ALT',
+    action = wezterm.action.ActivatePaneDirection 'Up',
+  },
+  {
+    key = 'DownArrow',
+    mods = 'ALT',
+    action = wezterm.action.ActivatePaneDirection 'Down',
+  }
 }
 
 config.mouse_bindings = {
